@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>متابعة الطلاب</title>
+<title>متابعة طلاب المدارس الثانوية بعطبرة ٢٠٢٧م | تصميم الأستاذ معاوية عكوف</title>
 <meta name="claude:search" content="تطبيق عربي لمدير المدرسة له رأس فيه اسم المدرسة والعام الدراسي وفيه قائمة صفوف، ويمكن الدخول إلى أي صف لمتابعة طلابه: إضافة الطلاب، تسجيل الحضور والغياب اليومي، رصد الدرجات وحساب المعدل، وكتابة ملاحظات لكل طالب، وسجل واجبات مدرسية وتقييم مستوى الفهم والمشاركة والالتزام وإدارة الوقت، ومتابعة الامتحانات الشهرية بمواد ودرجات ونسب تحصيل ونجاح وامتحانات الفترة الأولى والنهائية، وشهادة نتيجة لكل طالب لإرسالها لولي الأمر، وملف PDF لكل طالب، مع تقارير غياب يومية وأسبوعية وشهرية قابلة للنسخ للإدارة وأولياء الأمور. يشبه دفتر المعلم أو سجل الحضور. وتقرير ختامي للصف قابل للأرشفة والطباعة: مدة الصف وعدد الطلاب، ملخص الحضور، التحصيل والنجاح من الدرجات الموثقة فقط، مقارنة الأشهر واتجاه التحسين، الواجبات والحصص، التوصيات وخطة التحسين. تُحفظ البيانات في المتصفح.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -183,9 +183,9 @@ function resCard(s){var m=resMsg(s),h='<div class="card"><b>📄 نتيجة ال
  if(!m)return h+'<div class="sm">لا توجد درجات امتحانات مسجلة بعد.</div></div>';
  return h+'<div class="sm" style="margin:4px 0">نتيجة تجمع الامتحانات الشهرية وامتحانات الفترتين، جاهزة للإرسال لولي الأمر.</div><textarea id="rm" rows="10" readonly>'+esc(m)+'</textarea><button class="p" onclick="cp(\'rm\')">نسخ الرسالة</button> <a href="https://wa.me/?text='+encodeURIComponent(m)+'" target="_blank" rel="noopener"><button>إرسال واتساب</button></a> <span id="ok" class="sm"></span></div>'}
 var ED=false;
-function hdr(){var d=DB.school||{},H=document.getElementById("hd");
- if(ED){H.innerHTML='<div class="card"><input id="sn" placeholder="اسم المدرسة" value="'+esc(d.name||"")+'"><input id="sy" placeholder="العام الدراسي (مثال: 2026/2027)" value="'+esc(d.year||"")+'"><button class="p" onclick="saveS()">حفظ</button> <button onclick="ED=false;hdr()">إلغاء</button></div>';return}
- H.innerHTML='<div class="card row" style="border-top:4px solid var(--ac)"><div><div style="font-size:1.15rem;font-weight:700">'+(d.name?esc(d.name):'<span class="sm">اسم المدرسة</span>')+'</div><div class="sm">'+(d.year?"العام الدراسي: "+esc(d.year):"العام الدراسي")+'</div><div class="sm" id="sv">'+SVT+'</div></div><button class="np" onclick="ED=true;hdr()">✏️ تعديل</button></div>'}
+function hdr(){var d=DB.school||{},H=document.getElementById("hd"),brand='<div class="card" style="text-align:center;border-top:4px solid var(--ac);padding:16px 10px;margin-bottom:10px"><div style="font-size:1.22rem;font-weight:800;line-height:1.7">متابعة طلاب المدارس الثانوية بعطبرة ٢٠٢٧م</div><div style="font-size:.92rem;color:var(--mu);margin-top:3px">تصميم الأستاذ معاوية عكوف</div></div>';
+ if(ED){H.innerHTML=brand+'<div class="card"><input id="sn" placeholder="اسم المدرسة" value="'+esc(d.name||"")+'"><input id="sy" placeholder="العام الدراسي (مثال: 2026/2027)" value="'+esc(d.year||"")+'"><button class="p" onclick="saveS()">حفظ</button> <button onclick="ED=false;hdr()">إلغاء</button></div>';return}
+ H.innerHTML=brand+'<div class="card row" style="border-top:4px solid var(--ac)"><div><div style="font-size:1.15rem;font-weight:700">'+(d.name?esc(d.name):'<span class="sm">اسم المدرسة</span>')+'</div><div class="sm">'+(d.year?"العام الدراسي: "+esc(d.year):"العام الدراسي")+'</div><div class="sm" id="sv">'+SVT+'</div></div><button class="np" onclick="ED=true;hdr()">✏️ تعديل</button></div>'}
 function saveS(){DB.school={name:document.getElementById("sn").value.trim(),year:document.getElementById("sy").value.trim()};ED=false;save();hdr()}
 function say(m){var t=document.getElementById('ts');if(!t){t=document.createElement('div');t.id='ts';t.style.cssText='position:fixed;bottom:16px;left:12px;right:12px;background:var(--tx);color:var(--bg);padding:10px 14px;border-radius:10px;text-align:center;z-index:9';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(function(){t.style.display='none'},4500)}
 function mkPDF(J){var P=[],o=0,X=[],E=new TextEncoder(),i,n=J.length,k=[];
